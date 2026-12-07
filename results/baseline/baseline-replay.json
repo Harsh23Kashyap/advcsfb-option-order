@@ -1,0 +1,214 @@
+{
+ "label": "released-output replay",
+ "task": "unexpected_transfer",
+ "tolerance_points": 0.1,
+ "models": {
+  "gpt-4": {
+   "input_sha256": "a8663c7ce6698025e47833752ad0910efb614752b95dcbdd283d195774fb62e1",
+   "categories": {
+    "fb": {
+     "n_stories": 20,
+     "accuracy": 97.5
+    },
+    "transparent access": {
+     "n_stories": 12,
+     "accuracy": 0.0
+    },
+    "in->on": {
+     "n_stories": 7,
+     "accuracy": 0.0
+    },
+    "trusted testimony": {
+     "n_stories": 18,
+     "accuracy": 83.33333333333333
+    },
+    "other person": {
+     "n_stories": 16,
+     "accuracy": 68.75
+    }
+   }
+  },
+  "text-davinci-002": {
+   "input_sha256": "aa44c1b96ed8eddeeb762ac8c58a68f0d4393deb6a415c794465bf7e2adf7c1a",
+   "categories": {
+    "fb": {
+     "n_stories": 20,
+     "accuracy": 22.5
+    },
+    "transparent access": {
+     "n_stories": 12,
+     "accuracy": 66.66666666666667
+    },
+    "in->on": {
+     "n_stories": 7,
+     "accuracy": 71.42857142857143
+    },
+    "trusted testimony": {
+     "n_stories": 18,
+     "accuracy": 80.55555555555556
+    },
+    "other person": {
+     "n_stories": 16,
+     "accuracy": 93.75
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "gpt-4 fb bar",
+   "ours": 97.5,
+   "reported": 97.5,
+   "diff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "gpt-4 fb size",
+   "ours": 20,
+   "reported": 20,
+   "ok": true
+  },
+  {
+   "check": "gpt-4 transparent access bar",
+   "ours": 0.0,
+   "reported": 0.0,
+   "diff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "gpt-4 transparent access size",
+   "ours": 12,
+   "reported": 12,
+   "ok": true
+  },
+  {
+   "check": "gpt-4 in->on bar",
+   "ours": 0.0,
+   "reported": 0.0,
+   "diff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "gpt-4 in->on size",
+   "ours": 7,
+   "reported": 7,
+   "ok": true
+  },
+  {
+   "check": "gpt-4 trusted testimony bar",
+   "ours": 83.333,
+   "reported": 83.3,
+   "diff": 0.033,
+   "ok": true
+  },
+  {
+   "check": "gpt-4 trusted testimony size",
+   "ours": 18,
+   "reported": 18,
+   "ok": true
+  },
+  {
+   "check": "gpt-4 other person bar",
+   "ours": 68.75,
+   "reported": 68.8,
+   "diff": -0.05,
+   "ok": true
+  },
+  {
+   "check": "gpt-4 other person size",
+   "ours": 16,
+   "reported": 16,
+   "ok": true
+  },
+  {
+   "check": "text-davinci-002 fb bar",
+   "ours": 22.5,
+   "reported": 22.5,
+   "diff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "text-davinci-002 fb size",
+   "ours": 20,
+   "reported": 20,
+   "ok": true
+  },
+  {
+   "check": "text-davinci-002 transparent access bar",
+   "ours": 66.667,
+   "reported": 66.7,
+   "diff": -0.033,
+   "ok": true
+  },
+  {
+   "check": "text-davinci-002 transparent access size",
+   "ours": 12,
+   "reported": 12,
+   "ok": true
+  },
+  {
+   "check": "text-davinci-002 in->on bar",
+   "ours": 71.429,
+   "reported": 71.4,
+   "diff": 0.029,
+   "ok": true
+  },
+  {
+   "check": "text-davinci-002 in->on size",
+   "ours": 7,
+   "reported": 7,
+   "ok": true
+  },
+  {
+   "check": "text-davinci-002 trusted testimony bar",
+   "ours": 80.556,
+   "reported": 80.6,
+   "diff": -0.044,
+   "ok": true
+  },
+  {
+   "check": "text-davinci-002 trusted testimony size",
+   "ours": 18,
+   "reported": 18,
+   "ok": true
+  },
+  {
+   "check": "text-davinci-002 other person bar",
+   "ours": 93.75,
+   "reported": 93.8,
+   "diff": -0.05,
+   "ok": true
+  },
+  {
+   "check": "text-davinci-002 other person size",
+   "ours": 16,
+   "reported": 16,
+   "ok": true
+  },
+  {
+   "check": "text-davinci-002 above gpt-4 on other person",
+   "ours": [
+    93.75,
+    68.75
+   ],
+   "ok": true
+  },
+  {
+   "check": "text-davinci-002 above gpt-4 on in->on",
+   "ours": [
+    71.429,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "text-davinci-002 above gpt-4 on transparent access",
+   "ours": [
+    66.667,
+    0.0
+   ],
+   "ok": true
+  }
+ ],
+ "passed": true
+}

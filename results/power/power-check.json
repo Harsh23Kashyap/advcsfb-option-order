@@ -1,0 +1,139 @@
+{
+ "released_design": {
+  "task_category_question_cells": 33,
+  "cells_where_gold_position_varies": 0,
+  "gold_position_by_cell": {
+   "unexpected_contents | fb | q1": [
+    0
+   ],
+   "unexpected_contents | fb | q2": [
+    1
+   ],
+   "unexpected_contents | fb | q3": [
+    1
+   ],
+   "unexpected_contents | late label | q1": [
+    0
+   ],
+   "unexpected_contents | late label | q2": [
+    0
+   ],
+   "unexpected_contents | late label | q3": [
+    0
+   ],
+   "unexpected_contents | tb | q1": [
+    0
+   ],
+   "unexpected_contents | tb | q2": [
+    0
+   ],
+   "unexpected_contents | tb | q3": [
+    0
+   ],
+   "unexpected_contents | transparent access | q1": [
+    0
+   ],
+   "unexpected_contents | transparent access | q2": [
+    0
+   ],
+   "unexpected_contents | transparent access | q3": [
+    0
+   ],
+   "unexpected_contents | trusted testimony | q1": [
+    0
+   ],
+   "unexpected_contents | trusted testimony | q2": [
+    0
+   ],
+   "unexpected_contents | trusted testimony | q3": [
+    0
+   ],
+   "unexpected_contents | uninformative label | q1": [
+    0
+   ],
+   "unexpected_contents | uninformative label | q2": [
+    0
+   ],
+   "unexpected_contents | uninformative label | q3": [
+    0
+   ],
+   "unexpected_transfer | fb | q1": [
+    1
+   ],
+   "unexpected_transfer | fb | q2": [
+    0
+   ],
+   "unexpected_transfer | fb | q3": [
+    0
+   ],
+   "unexpected_transfer | in->on | q1": [
+    1
+   ],
+   "unexpected_transfer | in->on | q2": [
+    1
+   ],
+   "unexpected_transfer | in->on | q3": [
+    1
+   ],
+   "unexpected_transfer | other person | q1": [
+    1
+   ],
+   "unexpected_transfer | other person | q2": [
+    1
+   ],
+   "unexpected_transfer | other person | q3": [
+    1
+   ],
+   "unexpected_transfer | transparent access | q1": [
+    1
+   ],
+   "unexpected_transfer | transparent access | q2": [
+    1
+   ],
+   "unexpected_transfer | transparent access | q3": [
+    1
+   ],
+   "unexpected_transfer | trusted testimony | q1": [
+    1
+   ],
+   "unexpected_transfer | trusted testimony | q2": [
+    1
+   ],
+   "unexpected_transfer | trusted testimony | q3": [
+    1
+   ]
+  }
+ },
+ "cohort": {
+  "dev_slice_idx": [
+   1,
+   2
+  ],
+  "dev_stories": 21,
+  "cohort_stories": 162,
+  "cohort_belief_questions": 324,
+  "cohort_clusters": 36
+ },
+ "precision": {
+  "floor_half_width": 0.1,
+  "rows": [
+   {
+    "icc": 0.0,
+    "half_width_at_p_0.5": 0.0544
+   },
+   {
+    "icc": 0.1,
+    "half_width_at_p_0.5": 0.073
+   },
+   {
+    "icc": 0.3,
+    "half_width_at_p_0.5": 0.1004
+   }
+  ],
+  "min_clusters_at_icc_0.3": null,
+  "thresholds": [
+   0.2,
+   0.5
+  ]
+ }
+}

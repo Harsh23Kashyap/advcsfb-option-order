@@ -1,0 +1,16 @@
+{
+ "model": "qwen2-0.5b-instruct",
+ "exit_code": 0,
+ "seconds": 711.299,
+ "env": [
+  "HF_HOME",
+  "HF_HUB_OFFLINE",
+  "PATH",
+  "PYTHONDONTWRITEBYTECODE",
+  "PYTHONPYCACHEPREFIX",
+  "TOKENIZERS_PARALLELISM",
+  "TRANSFORMERS_OFFLINE",
+  "XDG_CACHE_HOME"
+ ],
+ "receipt": "results/rerun/receipt-qwen2-0.5b-instruct.json.gz"
+}

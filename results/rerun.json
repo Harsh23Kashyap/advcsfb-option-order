@@ -1,0 +1,49 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment/.venv from environment/uv.lock (no new build); outer and worker processes started with an emptied environment, python -B, PYTHONDONTWRITEBYTECODE=1 and an empty PYTHONPYCACHEPREFIX; worker HF_HOME and XDG_CACHE_HOME in an empty scratch directory; model loaded from its pinned local files, sha256 checked",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env -i PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./.rerun-outer-pycache ./environment/.venv/bin/python -B ./scripts/rerun_extension.py rerun qwen2-0.5b-instruct",
+  "cd . && integrity.run_with_receipt([environment/.venv/bin/python, -B, scripts/run_baseline.py, results/rerun-baseline/baseline-replay.json], env PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./.rerun-baseline-pycache)",
+  "cd . && python3 -B validate/compare_rerun.py"
+ ],
+ "compared": [
+  "rows[story, question, order].chosen_position",
+  "rows[].logprob_first",
+  "rows[].logprob_second",
+  "rows[].task/type/idx/cluster/gold_position/model",
+  "primary_follows_position_belief.estimate",
+  "primary_follows_position_belief.decision",
+  "results/rerun-baseline/baseline-replay.json (whole record)"
+ ],
+ "excluded_fields": [
+  "timings",
+  "progress seconds",
+  "receipt seconds",
+  "rerun-run.json seconds"
+ ],
+ "tolerances": {
+  "logprob": 0.001,
+  "flip_margin": 0.001,
+  "max_near_tie_flips": 2,
+  "primary_estimate": 0.01,
+  "decision": "exact",
+  "baseline_replay": "exact"
+ },
+ "matched": true,
+ "differences": [],
+ "summary": {
+  "items": 972,
+  "flips": 0,
+  "max_logprob_diff": 0.0,
+  "primary_first": 0.2839506172839506,
+  "primary_rerun": 0.2839506172839506,
+  "decision_first": "inconclusive",
+  "decision_rerun": "inconclusive",
+  "analysis_identical": true,
+  "baseline_identical": true,
+  "baseline_passed": [
+   true,
+   true
+  ]
+ }
+}

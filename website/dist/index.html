@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Swap ladder: does the pick follow the answer or its listed position?</title>
+  <meta name="description" content="An independent check of option order in the Adv-CSFB false-belief prompts, with one small open model and a case inspector.">
+  <script type="module" crossorigin src="/advcsfb-option-order/assets/main-BRPJZQiU.js"></script>
+  <link rel="stylesheet" crossorigin href="/advcsfb-option-order/assets/main-7HiDt7_X.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark">Swap ladder <span>an option-order check on Adv-CSFB</span></p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded, so the page has nothing to show yet. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="first" aria-labelledby="question">
+        <div class="lead">
+          <h1 id="question">Does a model's pick follow the answer or its listed position?</h1>
+          <p class="paper-line">The paper found that language models show some theory-of-mind behavior on false-belief stories, but that it is far from robust: they struggle with adversarial variants, which the authors read as reliance on shallow heuristics.</p>
+          <p>Its released prompts put the correct option in the same position in 33 of 33 task, category and question cells, so those scores cannot separate belief tracking from a slot preference.</p>
+          <p class="finding">With the two options swapped, Qwen2-0.5B-Instruct kept the same listed position on <strong>92 of 324</strong> belief questions (0.284). The 95% interval, 0.188 to 0.389, crosses the protocol's 0.20 line, so the result is inconclusive.</p>
+          <p class="control">Control, same model: belief accuracy was 180 of 324 as released and 202 of 324 swapped.</p>
+          <p><a class="action" href="#inspector">Inspect a case</a></p>
+        </div>
+        <figure class="saved-example" aria-labelledby="saved-caption">
+          <div id="saved-ladders" class="ladder-pair"></div>
+          <figcaption id="saved-caption">A saved case from the results file.</figcaption>
+        </figure>
+      </section>
+
+      <section class="half" id="paper" aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper: GPT models on Adv-CSFB</h2>
+        <div class="columns">
+          <div>
+            <h3>What it set out to do, and how</h3>
+            <p>It tested theory-of-mind claims with classic false-belief stories and adversarial variants that change one detail so the right answer changes. The model reads a story and two candidate answers and picks one.</p>
+          </div>
+          <div>
+            <h3>What we reproduced: the released GPT-4 and text-davinci-002 outputs</h3>
+            <p>A scorer written for this study rebuilt 10 of 10 unexpected transfer bars of Figure 2 within 0.05 points. No GPT model was run.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="half" id="study" aria-labelledby="study-h">
+        <h2 id="study-h">This study: Qwen2-0.5B-Instruct, options swapped</h2>
+        <div class="columns">
+          <div>
+            <h3>Result: Qwen2-0.5B-Instruct, belief questions under both orders</h3>
+            <p>Each prompt was scored as released and with the two answers swapped. The pick kept its listed position on 92 of 324 belief questions (0.284), 95% interval 0.188 to 0.389: inconclusive. The whole interval lies below 0.50, so the hypothesis that position drives most picks is not supported.</p>
+            <p class="note">One 0.5B open model, scored by option likelihood; GPT-4 and the paper's other models were not run with the order swapped.</p>
+          </div>
+          <figure class="chart-figure" aria-labelledby="chart-caption">
+            <div id="chart"></div>
+            <figcaption id="chart-caption">Share of picks that kept their listed position, with 95% intervals.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="half" id="inspector" aria-labelledby="inspector-h">
+        <h2 id="inspector-h">Case inspector: Qwen2-0.5B-Instruct, one story</h2>
+        <p class="lede">Pick a story to compare the released and swapped orders. A straight rung means the pick kept its listed position.</p>
+        <form class="controls" id="case-form" aria-label="Choose a case">
+          <label>Task
+            <select id="task"></select>
+          </label>
+          <label>Story version
+            <select id="category"></select>
+          </label>
+          <label>Story key
+            <select id="story"></select>
+          </label>
+        </form>
+        <div class="case" role="group" aria-labelledby="case-title">
+          <div class="case-head">
+            <h3 id="case-title">Case</h3>
+            <p id="verdict" aria-live="polite"></p>
+          </div>
+          <div class="playback" role="group" aria-label="Step through the swap">
+            <button id="play" type="button">Play the swap</button>
+            <button id="pause" type="button">Pause</button>
+            <button id="reset" type="button">Reset</button>
+            <p id="playstate" aria-live="polite">showing all steps</p>
+          </div>
+          <div id="case-ladders" class="ladder-row"></div>
+          <div class="compare">
+            <p><span class="compare-label">Whole cohort, same model and orders:</span> 92 of 324 belief questions kept their listed position (0.284); 40 of 162 reality questions did (0.247).</p>
+          </div>
+          <div class="export-row">
+            <button id="export" type="button">Export this case</button>
+            <p class="note">Carries the data hash and claim ids; <code>tools/check_export.py</code> checks it.</p>
+          </div>
+          <p class="legend"><span class="key"><span class="glyph ring" aria-hidden="true"></span>the option listed first in the released prompt</span> <span class="key"><span class="glyph square" aria-hidden="true"></span>the option listed second</span></p>
+        </div>
+      </section>
+
+      <section class="half more" aria-labelledby="more-h">
+        <h2 id="more-h">Details</h2>
+        <details id="paper-more">
+          <summary>The paper and the replay</summary>
+          <p>Earlier papers disagreed on whether large language models have a theory of mind. Shapira and colleagues tested the claim on a set of tasks; each Adv-CSFB story has a reality question and two belief questions, and one variant type makes the container transparent. One of them is Adv-CSFB: the classic unexpected transfer and unexpected contents false-belief stories, plus adversarial variants modeled on changes Ullman had shown to break models.</p>
+          <p>In multiple-choice probing, the setting checked here, the prompt gives the story, the two candidate answers and an instruction to choose, after one worked example. The paper ran GPT models at temperature zero and scored the answers per category.</p>
+          <p>In the released Adv-CSFB multiple-choice prompts, the correct option sits in the same listed position in 33 of 33 task, category and question cells. The released outputs therefore cannot separate belief tracking from a position preference, which is why this study ran a new model with the order swapped.</p>
+          <p>The replay read the released GPT-4 and text-davinci-002 output files with a scorer written for this study and rebuilt the unexpected transfer bars of Figure 2. It replays saved model outputs; no GPT model was run.</p>
+        </details>
+        <details id="extension-more">
+          <summary>The extension in detail</summary>
+          <h3>Setup: Qwen2-0.5B-Instruct, both orders</h3>
+          <p>Qwen2-0.5B-Instruct ran on a laptop CPU. Order A is the released prompt; order B swaps the two target options, and the worked example inside each prompt keeps its released order. Each answer is scored by its summed log-probability after the prompt and the higher one is the pick. The prompts are the released text-davinci-003 prompts, an earlier version than the repository's current script.</p>
+          <p>The cohort is 162 of the 183 released stories in 36 clusters, giving 324 belief questions; the other 21 stories were used only for a preflight.</p>
+          <p>The sealed protocol set the decision rule before the run: position-dominated if the interval's lower end is above 0.50, content-driven if its upper end is below 0.20, mixed if the whole interval lies inside 0.20 to 0.50, and inconclusive otherwise.</p>
+          <h3>Precision and direction: Qwen2-0.5B-Instruct, belief questions</h3>
+          <p>The 95% cluster bootstrap interval used 36 clusters and 10,000 resamples. The half-width is 0.1005 against a 0.10 precision floor; across 10 bootstrap seeds it ran from 0.0999 to 0.1036, so the miss is within Monte Carlo error. Of the 92 position-following belief questions, 57 picked the second listed option and 35 the first.</p>
+          <h3>Control: Qwen2-0.5B-Instruct in each order, and the reality question</h3>
+          <p>Belief accuracy was 180 of 324 in the released order and 202 of 324 with the options swapped. On the reality question, which needs no belief reasoning, 40 of 162 answers kept their position (0.247, interval 0.145 to 0.359), an interval that overlaps the belief-question one. The model picked the first listed option 270 of 486 times in the released order and 190 of 486 times with the options swapped, with 0 exact ties in 972 scored items.</p>
+          <h3>Mechanism check: Qwen2-0.5B-Instruct, false-belief gaps under each order</h3>
+          <p>The false-belief accuracy gap interval includes 0 in 4 of 4 task and order cells, so the data do not support the fixed option order as the source of this model's category gaps.</p>
+        </details>
+        <details id="limits">
+          <summary>Limits and what was not run</summary>
+          <ul>
+            <li>The result covers one 0.5B open model scored by option likelihood; it does not show what GPT-4 or the other models in the paper would do with the order swapped. The paper generated answers and matched the text; likelihood scoring cannot give an off-format answer.</li>
+            <li>There are 36 clusters, and variants of one story share most of their text, so the interval is wide.</li>
+            <li>Per-category rates rest on 10 to 36 belief questions each and are descriptive only; the site does not show them.</li>
+            <li>Not run: the Qwen2-1.5B-Instruct model, answer generation with text matching on a local model, the Flan-T5 rows of Table 2, and GPT models with the order swapped.</li>
+          </ul>
+        </details>
+        <details id="evidence">
+          <summary>Evidence and checks</summary>
+          <p>A separately written validator passed 26 of 26 checks and rejected 9 of 9 planted corruptions. A clean rerun reproduced 972 of 972 rows bit for bit, with 0 chosen-position flips.</p>
+          <p>Story text is not shown because the released data has no license. The inspector reads data.json, which the build writes only from results that passed that validation and whose file hashes still match. The ladders draw positions and picks only; the exact log-probabilities, including the reality question, are in the export. The checker recomputes each pick from the log-probabilities, compares every row with the site data and the results file, and confirms the claim ids exist.</p>
+          <ol id="claims" class="claims"></ol>
+        </details>
+        <details id="sources">
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Natalie Shapira, Mosh Levy, Seyed Hossein Alavi, Xuhui Zhou, Yejin Choi, Yoav Goldberg, Maarten Sap and Vered Shwartz, "Clever Hans or Neural Theory of Mind? Stress Testing Social Reasoning in Large Language Models", EACL 2024, <a href="https://aclanthology.org/2024.eacl-long.138/">ACL Anthology entry</a>.</li>
+            <li>Data and released outputs: <a href="https://github.com/salavi/Clever_Hans_or_N-ToM/tree/a16b224e3b046405f14d59439fb58c8a548aa801">the authors' repository at commit a16b224</a>. It carries no license, so none of its code or story text is copied here; this site stores story keys, positions and scores only.</li>
+            <li>Model: <a href="https://huggingface.co/Qwen/Qwen2-0.5B-Instruct">Qwen2-0.5B-Instruct</a>, Apache-2.0.</li>
+            <li>Design checklist: Unslop by Damir Sokolovsky, CC-BY-4.0; see the notices file in the source.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Clever Hans or Neural Theory of Mind? Stress Testing Social Reasoning in Large Language Models"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/advcsfb-option-order">Source and supplied research evidence</a></p></body>
+</html>

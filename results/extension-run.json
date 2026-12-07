@@ -1,0 +1,20 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_extension.py run qwen2-0.5b-instruct",
+ "started": "2026-12-02T04:57:09+0530",
+ "finished": "2026-12-02T05:41:10+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/qwen2-0.5b-instruct.jsonl",
+  "results/extension/qwen2-0.5b-instruct-analysis.json"
+ ],
+ "receipts": 1,
+ "model": "qwen2-0.5b-instruct",
+ "worker_seconds": 2510.175,
+ "receipt": "results/extension/receipt-qwen2-0.5b-instruct.json.gz",
+ "progress": "results/extension/qwen2-0.5b-instruct.progress.jsonl",
+ "failure_kept": false,
+ "heavy_lock_acquired": "2026-12-02T04:59:19+0530",
+ "launch_log": "results/extension-launch.log",
+ "runner_record": "results/extension-run.runner.json"
+}

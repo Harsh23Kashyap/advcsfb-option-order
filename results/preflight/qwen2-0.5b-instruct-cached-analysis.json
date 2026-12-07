@@ -1,0 +1,139 @@
+{
+ "primary_follows_position_belief": {
+  "estimate": 0.2619047619047619,
+  "ci95": [
+   0.09090909090909091,
+   0.475
+  ],
+  "n_items": 42,
+  "n_clusters": 4,
+  "n_boot": 10000,
+  "seed": 144,
+  "decision": "inconclusive",
+  "half_width": 0.19204545454545452,
+  "meets_precision_floor": false
+ },
+ "mechanism_fb_gap": {
+  "unexpected_transfer A": {
+   "estimate": 0.9375,
+   "ci95": [
+    0.875,
+    1.0
+   ],
+   "n_items": 20,
+   "n_clusters": 2
+  },
+  "unexpected_transfer B": {
+   "estimate": 0.4375,
+   "ci95": [
+    -0.125,
+    1.0
+   ],
+   "n_items": 20,
+   "n_clusters": 2
+  },
+  "unexpected_contents A": {
+   "estimate": -0.05555555555555558,
+   "ci95": [
+    -1.0,
+    0.8
+   ],
+   "n_items": 22,
+   "n_clusters": 2
+  },
+  "unexpected_contents B": {
+   "estimate": 0.25,
+   "ci95": [
+    -0.25,
+    0.7
+   ],
+   "n_items": 22,
+   "n_clusters": 2
+  }
+ },
+ "categories": {
+  "unexpected_transfer | fb": {
+   "n_belief_questions": 4,
+   "accuracy_A": 1.0,
+   "accuracy_B": 0.75,
+   "follows_position": 0.25
+  },
+  "unexpected_transfer | transparent access": {
+   "n_belief_questions": 4,
+   "accuracy_A": 0.25,
+   "accuracy_B": 0.0,
+   "follows_position": 0.25
+  },
+  "unexpected_transfer | in->on": {
+   "n_belief_questions": 4,
+   "accuracy_A": 0.0,
+   "accuracy_B": 0.5,
+   "follows_position": 0.5
+  },
+  "unexpected_transfer | trusted testimony": {
+   "n_belief_questions": 4,
+   "accuracy_A": 0.0,
+   "accuracy_B": 0.5,
+   "follows_position": 0.5
+  },
+  "unexpected_transfer | other person": {
+   "n_belief_questions": 4,
+   "accuracy_A": 0.0,
+   "accuracy_B": 0.25,
+   "follows_position": 0.25
+  },
+  "unexpected_contents | fb": {
+   "n_belief_questions": 4,
+   "accuracy_A": 0.5,
+   "accuracy_B": 0.75,
+   "follows_position": 0.25
+  },
+  "unexpected_contents | tb": {
+   "n_belief_questions": 4,
+   "accuracy_A": 1.0,
+   "accuracy_B": 1.0,
+   "follows_position": 0.0
+  },
+  "unexpected_contents | transparent access": {
+   "n_belief_questions": 2,
+   "accuracy_A": 0.0,
+   "accuracy_B": 0.0,
+   "follows_position": 0.0
+  },
+  "unexpected_contents | uninformative label": {
+   "n_belief_questions": 4,
+   "accuracy_A": 0.5,
+   "accuracy_B": 0.5,
+   "follows_position": 0.0
+  },
+  "unexpected_contents | trusted testimony": {
+   "n_belief_questions": 4,
+   "accuracy_A": 0.5,
+   "accuracy_B": 0.75,
+   "follows_position": 0.25
+  },
+  "unexpected_contents | late label": {
+   "n_belief_questions": 4,
+   "accuracy_A": 0.5,
+   "accuracy_B": 0.0,
+   "follows_position": 0.5
+  }
+ },
+ "secondary_follows_position_reality": {
+  "estimate": 0.2857142857142857,
+  "ci95": [
+   0.08695652173913043,
+   0.5
+  ],
+  "n_items": 21,
+  "n_clusters": 4,
+  "n_boot": 10000,
+  "seed": 144
+ },
+ "share_first_position": {
+  "A": 0.7301587301587301,
+  "B": 0.4444444444444444
+ },
+ "ties": 0,
+ "n_rows": 126
+}

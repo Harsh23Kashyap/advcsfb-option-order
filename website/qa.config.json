@@ -1,0 +1,194 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "swap-ladder-prefs"
+ ],
+ "steps": [
+  {
+   "name": "choose the unexpected contents task",
+   "actions": [
+    {
+     "select": [
+      "#task",
+      "unexpected_contents"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#case-title",
+      "^unexpected_contents:"
+     ]
+    },
+    {
+     "count": [
+      "#case-ladders .ladder",
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "name": "choose the transparent access version",
+   "actions": [
+    {
+     "select": [
+      "#category",
+      "transparent access"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#case-title",
+      "transparent access"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "choose another story key",
+   "actions": [
+    {
+     "select": [
+      "#story",
+      "unexpected_contents:transparent access:5"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#case-title",
+      "unexpected_contents:transparent access:5"
+     ]
+    },
+    {
+     "count": [
+      "#case-ladders .ladder[data-step='3']",
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "name": "play and pause the swap",
+   "actions": [
+    {
+     "click": "#play"
+    },
+    {
+     "wait": 400
+    },
+    {
+     "click": "#pause"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#playstate",
+      "paused"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "reset shows all steps",
+   "actions": [
+    {
+     "click": "#reset"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#playstate",
+      "showing all steps"
+     ]
+    },
+    {
+     "count": [
+      "#case-ladders .ladder[data-step='3']",
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open the limits",
+   "actions": [
+    {
+     "click": "#limits > summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#limits li"
+    }
+   ]
+  },
+  {
+   "name": "open the evidence list",
+   "actions": [
+    {
+     "click": "#evidence > summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#claims li"
+    },
+    {
+     "count": [
+      "#claims li",
+      17
+     ]
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   },
+   {
+    "text": [
+     "#playstate",
+     "reduced motion"
+    ]
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "paused"
+    ]
+   }
+  ]
+ },
+ "export": {
+  "before": [
+   {
+    "select": [
+     "#task",
+     "unexpected_transfer"
+    ]
+   }
+  ],
+  "trigger": "#export",
+  "checker": "python3 tools/check_export.py {file}"
+ },
+ "colorSchemes": [
+  "dark"
+ ],
+ "minTabStops": 10
+}

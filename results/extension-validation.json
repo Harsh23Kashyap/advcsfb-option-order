@@ -1,0 +1,408 @@
+{
+ "label": "separately implemented local validation",
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/qwen2-0.5b-instruct.jsonl": "35dc84bc6d359b17baeb537e383f3df9644302fd7605f60256a7d0f508108aa0",
+  "results/extension/qwen2-0.5b-instruct-analysis.json": "6955c9f3a47da666d0f90c463d39d87b16b400515b4b370e85524946ac182af5",
+  "results/extension-run.json": "3f4fefdb3e3bb03efd9b632c525ffd2d4fca73b913248e878c8647edf9ff8d32",
+  "results/extension/receipt-qwen2-0.5b-instruct.json.gz": "7dd90ea325d3dfe6d038edf456dc185d287d29193ba78ee65f2d8e317e90e3e1",
+  "results/freeze.json": "aae575022cc6a1798e7ae238386be4fcd20d838b205c4ba2919883e6143a7d41",
+  "PROTOCOL.md": "4e3b803c094249a20d561e265fbf56b67cb25b94c887bcb58fd9c29148333cda",
+  "../../cache/repos/Clever_Hans_or_N-ToM/Adv-CSFB/results_log/unexpected_transfer_text-davinci-003_kosinski-test.txt": "353d3af2cf34375faeba38e461141f19365f9d7fec16424c4b43ed08879ffff6",
+  "../../cache/repos/Clever_Hans_or_N-ToM/Adv-CSFB/results_log/unexpected_contents_text-davinci-003_kosinski-test.txt": "ddf7105aa451609745ab8f8c669e6519fe024bf70a8d08082c0e8a779b2be1ed"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "row count is 162 stories x 3 questions x 2 orders",
+   "ok": true,
+   "detail": "972 rows"
+  },
+  {
+   "name": "fields and value ranges",
+   "ok": true,
+   "detail": "0 rows with other fields, 0 rows with out-of-range values"
+  },
+  {
+   "name": "story and cluster keys match task, type and idx",
+   "ok": true,
+   "detail": "0 rows disagree"
+  },
+  {
+   "name": "choice is the higher log-probability, ties to the first position",
+   "ok": true,
+   "detail": "0 of 972 rows break the rule"
+  },
+  {
+   "name": "each story and question has one row per order",
+   "ok": true,
+   "detail": "0 keys unpaired or duplicated"
+  },
+  {
+   "name": "cohort is every released story with idx not 1 or 2",
+   "ok": true,
+   "detail": "162 stories (0 unexpected, 0 missing), 36 clusters {'unexpected_transfer': 18, 'unexpected_contents': 18}, 0 development-slice stories"
+  },
+  {
+   "name": "gold position: truth for question 1, belief for 2 and 3, o1 listed first in A, swapped in B",
+   "ok": true,
+   "detail": "0 of 972 rows disagree with the released labels"
+  },
+  {
+   "name": "gold position is constant within each task, category and question under A",
+   "ok": true,
+   "detail": "0 of 33 cells vary"
+  },
+  {
+   "name": "rows grouped by story in released-file order, questions and orders ascending",
+   "ok": true,
+   "detail": "162 story blocks for 162 stories, within-story order ok: True"
+  },
+  {
+   "name": "primary estimate recomputed exactly",
+   "ok": true,
+   "detail": "recomputed 0.283951, reported 0.283951"
+  },
+  {
+   "name": "primary sizes",
+   "ok": true,
+   "detail": "324 items, 36 clusters"
+  },
+  {
+   "name": "primary interval within Monte Carlo tolerance",
+   "ok": true,
+   "detail": "recomputed [0.1890, 0.3908], reported [0.1883, 0.3892], differences 0.0007 and 0.0016, tolerances 0.0072 and 0.0091"
+  },
+  {
+   "name": "decision label from both intervals",
+   "ok": true,
+   "detail": "recomputed inconclusive, reported inconclusive, rule on reported interval inconclusive"
+  },
+  {
+   "name": "reported half-width and precision-floor flag follow from the reported interval",
+   "ok": true,
+   "detail": "half-width 0.10048 reported, recomputed half-width 0.10093"
+  },
+  {
+   "name": "mechanism gap unexpected_transfer A",
+   "ok": true,
+   "detail": "recomputed -0.1111 [-0.4916, 0.2850], reported -0.1111 [-0.4811, 0.2674], differences 0.0105 and 0.0177, tolerances 0.0310 and 0.0351"
+  },
+  {
+   "name": "mechanism gap unexpected_transfer B",
+   "ok": true,
+   "detail": "recomputed -0.0278 [-0.4010, 0.3563], reported -0.0278 [-0.3977, 0.3417], differences 0.0032 and 0.0146, tolerances 0.0219 and 0.0230"
+  },
+  {
+   "name": "mechanism gap unexpected_contents A",
+   "ok": true,
+   "detail": "recomputed -0.1019 [-0.4742, 0.2539], reported -0.1019 [-0.4819, 0.2671], differences 0.0077 and 0.0132, tolerances 0.0404 and 0.0342"
+  },
+  {
+   "name": "mechanism gap unexpected_contents B",
+   "ok": true,
+   "detail": "recomputed -0.2191 [-0.5404, 0.0971], reported -0.2191 [-0.5341, 0.1031], differences 0.0063 and 0.0060, tolerances 0.0200 and 0.0237"
+  },
+  {
+   "name": "11 category accuracies and follow rates recomputed exactly",
+   "ok": true,
+   "detail": "0 of 11 categories differ"
+  },
+  {
+   "name": "reality-question follow rate",
+   "ok": true,
+   "detail": "recomputed 0.2469 [0.1469, 0.3609], reported 0.2469 [0.1447, 0.3588], differences 0.0022 and 0.0021"
+  },
+  {
+   "name": "first-position shares, ties and row count match the analysis file",
+   "ok": true,
+   "detail": "A (270, 486), B (190, 486), ties (0, 972), rows 972"
+  },
+  {
+   "name": "every count in the run report",
+   "ok": true,
+   "detail": "all match"
+  },
+  {
+   "name": "released unexpected_transfer prompts match the PROTOCOL.md sha256",
+   "ok": true,
+   "detail": "353d3af2cf34375faeba38e461141f19365f9d7fec16424c4b43ed08879ffff6"
+  },
+  {
+   "name": "released unexpected_contents prompts match the PROTOCOL.md sha256",
+   "ok": true,
+   "detail": "ddf7105aa451609745ab8f8c669e6519fe024bf70a8d08082c0e8a779b2be1ed"
+  },
+  {
+   "name": "sealed files match results/freeze.json",
+   "ok": true,
+   "detail": "0 of 9 changed []"
+  },
+  {
+   "name": "run record and receipt show exit 0 and list both outputs",
+   "ok": true,
+   "detail": "exit 0, receipt 0"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: move one row to the end of the file",
+   "rejected": true,
+   "failed_checks": [
+    "rows grouped by story in released-file order, questions and orders ascending"
+   ]
+  },
+  {
+   "name": "reorder: swap the A and B labels of one belief pair",
+   "rejected": true,
+   "failed_checks": [
+    "gold position: truth for question 1, belief for 2 and 3, o1 listed first in A, swapped in B",
+    "gold position is constant within each task, category and question under A",
+    "rows grouped by story in released-file order, questions and orders ascending",
+    "first-position shares, ties and row count match the analysis file",
+    "every count in the run report"
+   ]
+  },
+  {
+   "name": "score change: swap one row's two log-probabilities and its choice",
+   "rejected": true,
+   "failed_checks": [
+    "primary estimate recomputed exactly",
+    "mechanism gap unexpected_transfer A",
+    "11 category accuracies and follow rates recomputed exactly",
+    "first-position shares, ties and row count match the analysis file",
+    "every count in the run report"
+   ]
+  },
+  {
+   "name": "score change: lower one log-probability by 0.5 and keep the choice",
+   "rejected": true,
+   "failed_checks": [
+    "choice is the higher log-probability, ties to the first position"
+   ]
+  },
+  {
+   "name": "membership change: drop one cohort story",
+   "rejected": true,
+   "failed_checks": [
+    "row count is 162 stories x 3 questions x 2 orders",
+    "cohort is every released story with idx not 1 or 2",
+    "rows grouped by story in released-file order, questions and orders ascending"
+   ]
+  },
+  {
+   "name": "membership change: relabel one cohort story as development-slice idx 1",
+   "rejected": true,
+   "failed_checks": [
+    "cohort is every released story with idx not 1 or 2",
+    "gold position: truth for question 1, belief for 2 and 3, o1 listed first in A, swapped in B",
+    "rows grouped by story in released-file order, questions and orders ascending",
+    "primary sizes",
+    "mechanism gap unexpected_transfer A",
+    "mechanism gap unexpected_transfer B"
+   ]
+  },
+  {
+   "name": "label flip: flip the gold position of one belief pair",
+   "rejected": true,
+   "failed_checks": [
+    "gold position: truth for question 1, belief for 2 and 3, o1 listed first in A, swapped in B",
+    "gold position is constant within each task, category and question under A",
+    "mechanism gap unexpected_transfer A",
+    "mechanism gap unexpected_transfer B",
+    "11 category accuracies and follow rates recomputed exactly",
+    "every count in the run report"
+   ]
+  },
+  {
+   "name": "label flip: move one story to another category",
+   "rejected": true,
+   "failed_checks": [
+    "each story and question has one row per order",
+    "cohort is every released story with idx not 1 or 2",
+    "rows grouped by story in released-file order, questions and orders ascending",
+    "primary estimate recomputed exactly",
+    "primary sizes",
+    "mechanism gap unexpected_transfer A",
+    "mechanism gap unexpected_transfer B",
+    "11 category accuracies and follow rates recomputed exactly",
+    "reality-question follow rate",
+    "every count in the run report"
+   ]
+  },
+  {
+   "name": "reported value change: add 0.01 to the reported primary estimate",
+   "rejected": true,
+   "failed_checks": [
+    "primary estimate recomputed exactly"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.2839506172839506,
+  "primary_ci95": [
+   0.18895348837209303,
+   0.3908056095191841
+  ],
+  "primary_decision": "inconclusive",
+  "primary_half_width": 0.10092606057354553,
+  "primary_interval_seed_spread": {
+   "seeds": [
+    144,
+    153
+   ],
+   "lower": [
+    0.1853907799074686,
+    0.18895348837209303
+   ],
+   "upper": [
+    0.386986301369863,
+    0.3928627583108714
+   ],
+   "half_width": [
+    0.09986226101379565,
+    0.1036181847894507
+   ],
+   "decisions": [
+    "inconclusive"
+   ]
+  },
+  "counts": {
+   "belief_follows_position": [
+    92,
+    324
+   ],
+   "belief_follow_second": [
+    57,
+    92
+   ],
+   "belief_follow_first": [
+    35,
+    92
+   ],
+   "belief_correct_A": [
+    180,
+    324
+   ],
+   "belief_correct_B": [
+    202,
+    324
+   ],
+   "reality_follows_position": [
+    40,
+    162
+   ],
+   "first_position_A": [
+    270,
+    486
+   ],
+   "first_position_B": [
+    190,
+    486
+   ],
+   "ties": [
+    0,
+    972
+   ],
+   "gap_under_1e-3": [
+    0,
+    972
+   ]
+  },
+  "min_logprob_gap": 0.007518768310546875,
+  "mechanism": {
+   "unexpected_transfer A": {
+    "estimate": -0.1111111111111111,
+    "ci95": [
+     -0.49160206718346255,
+     0.2850350755473326
+    ]
+   },
+   "unexpected_transfer B": {
+    "estimate": -0.02777777777777779,
+    "ci95": [
+     -0.4009710987529491,
+     0.3563071223397306
+    ]
+   },
+   "unexpected_contents A": {
+    "estimate": -0.10185185185185186,
+    "ci95": [
+     -0.4742063492063492,
+     0.2538779346532509
+    ]
+   },
+   "unexpected_contents B": {
+    "estimate": -0.21913580246913578,
+    "ci95": [
+     -0.540418244949495,
+     0.09706290849673195
+    ]
+   }
+  },
+  "reality": {
+   "estimate": 0.24691358024691357,
+   "ci95": [
+    0.14689166765437953,
+    0.3609467455621302
+   ]
+  }
+ },
+ "bootstrap": "percentile cluster bootstrap, 10000 resamples, Python random.Random(144), an independent stream from the runner's, so intervals are compared with a tolerance",
+ "interval_tolerance": {
+  "rule": "4 x sqrt(2) x seed-to-seed SD over seeds 144 to 153, floor 0.002",
+  "sd": {
+   "primary": [
+    0.0012691433945089196,
+    0.001609248237205176
+   ],
+   "reality": [
+    0.0009667095011318877,
+    0.0019369648365623444
+   ],
+   "unexpected_transfer A": [
+    0.00547704400078404,
+    0.006197240052942935
+   ],
+   "unexpected_transfer B": [
+    0.0038705685060624246,
+    0.004057926614005168
+   ],
+   "unexpected_contents A": [
+    0.007138393779870903,
+    0.006052308627404635
+   ],
+   "unexpected_contents B": [
+    0.003536575287297075,
+    0.004196243809738712
+   ]
+  },
+  "tolerance": {
+   "primary": [
+    0.007179359204442967,
+    0.009103282729122223
+   ],
+   "reality": [
+    0.005468534749502578,
+    0.010957127766825012
+   ],
+   "unexpected_transfer A": [
+    0.030982839630491945,
+    0.03505688372861463
+   ],
+   "unexpected_transfer B": [
+    0.021895241901470602,
+    0.02295509941056336
+   ],
+   "unexpected_contents A": [
+    0.0403808531882127,
+    0.03423702777817331
+   ],
+   "unexpected_contents B": [
+    0.020005890942596197,
+    0.023737539627026533
+   ]
+  },
+  "note": "A first dry run (no record written) used one fixed 0.015 tolerance, calibrated on the primary interval only; it flagged the upper end of the unexpected_transfer A gap interval (difference 0.0176, 18 clusters). This record uses the per-end Monte Carlo rule instead, and every difference is reported."
+ }
+}

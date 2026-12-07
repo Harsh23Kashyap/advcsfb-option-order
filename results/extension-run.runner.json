@@ -1,0 +1,12 @@
+{
+ "ran": true,
+ "model": "qwen2-0.5b-instruct",
+ "exit_code": 0,
+ "seconds": 2510.175,
+ "receipt": "results/extension/receipt-qwen2-0.5b-instruct.json.gz",
+ "outputs": [
+  "results/extension/qwen2-0.5b-instruct.jsonl",
+  "results/extension/qwen2-0.5b-instruct-analysis.json"
+ ],
+ "failure_kept": false
+}

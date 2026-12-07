@@ -1,0 +1,4 @@
+$ python3 tools/check_export.py "qa/exports/swap-case-unexpected-transfer-fb-3.json"
+exit 0
+export check PASS
+

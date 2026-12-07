@@ -1,0 +1,73 @@
+{
+  "depth": "express",
+  "paper": {
+    "title": "Clever Hans or Neural Theory of Mind? Stress Testing Social Reasoning in Large Language Models",
+    "version": "EACL 2024 long paper, ACL Anthology 2024.eacl-long.138, pages 2257 to 2273",
+    "url": "https://aclanthology.org/2024.eacl-long.138/",
+    "pdf_sha256": "b490719cc57234b4231e90e28b0a91163e611534c4b72e270e8fc93bd298428c"
+  },
+  "pages_total": 17,
+  "pages_read": 9,
+  "pages_skimmed": 8,
+  "pages_read_list": [1, 3, 4, 5, 6, 7, 8, 9, 10],
+  "pages_skimmed_list": [2, 11, 12, 13, 14, 15, 16, 17],
+  "sections_read": [
+    "Abstract",
+    "1 Introduction (page 1)",
+    "2.3 From Human Tests to Machine Tests (the part on page 3)",
+    "3 Data",
+    "3.1 Creation of Adv-CSFB",
+    "4 Experiments and Results (opening)",
+    "4.1 How well do LLMs perform on ToM tasks? Meta-Evaluation",
+    "4.2 How sensitive are LLMs to the probing technique?",
+    "5 Clever Hans vs. Generalized Reasoning (opening)",
+    "5.1 Do LLMs Rely on Spurious Correlations?",
+    "5.2 Is N-ToM Robust to Adversarial Changes?",
+    "5.3 Are Spurious Correlations a Trend?",
+    "6 Summary of Findings and Insights, including the Conclusion paragraph",
+    "Limitations",
+    "Ethical Statement"
+  ],
+  "sections_skimmed": [
+    "Page 2: end of the introduction (contributions) and section 2 background (2.1 False Belief Test, 2.2 Faux Pas Test)",
+    "Pages 10 to 13: references",
+    "Pages 14 to 17: appendix 7.1 to 7.7 (examples, Ullman's variations, benchmark descriptions, prompts and decoding parameters, complete results, data leakage, ToMi' subsets)"
+  ],
+  "figures_total": 16,
+  "figures_inspected": [
+    "Figure 2, page 7: unexpected transfer accuracy by category, inspected as an image; bar labels read",
+    "Figure 3, page 7: unexpected contents accuracy by category, inspected as an image; bar labels read",
+    "Table 2, page 5: accuracy of 15 LLMs per dataset, inspected as an image; Adv-CSFB column read",
+    "Figure 1, page 4: best model per dataset against the MFC baseline, inspected as an image",
+    "Table 1, page 3: datasets, read as text",
+    "Table 3, page 5: probing methods on SocialIQa and ToMi, inspected as an image",
+    "Table 4, page 6: ToM-k against ToMi', read as text",
+    "Figures 4 and 5, page 7: ToMi and SocialIQa splits, inspected as an image"
+  ],
+  "code": {
+    "repo": "https://github.com/salavi/Clever_Hans_or_N-ToM",
+    "commit": "a16b224e3b046405f14d59439fb58c8a548aa801",
+    "license": "none: no LICENSE file in the tree and no license in the GitHub API record; code stays out of public files",
+    "files_read": [
+      {"path": "requirements.txt", "lines": 5},
+      {"path": "Adv-CSFB/predict.py (main, accuracy, type_accuracy, predict and both OpenAI request functions: lines 1 to 145 and 208 to 256)", "lines": 194},
+      {"path": "Adv-CSFB/Accuracy by Category.ipynb (code cells 0 to 3 and their saved outputs)", "lines": 114},
+      {"path": "Adv-CSFB/results_log/*_kosinski-test.txt (10 files, record format and every record through the scout spot check)", "lines": 915}
+    ]
+  },
+  "excluded": [
+    {"path": "Adv-CSFB/predict.py lines 146 to 207 (load_data, get_preprompt, get_prompt)", "reason": "prompt construction for new OpenAI calls; the reproduction re-scores saved outputs and makes no API calls"},
+    {"path": "ToMi/, ToMi_MCProbingFewshot/, Search for SIQA Examples in Corpora.ipynb", "reason": "other datasets of the paper, not on the reproduced path"},
+    {"path": "Appendix 7.4 and 7.5 (pages 15 and 16)", "reason": "skimmed only; the decoding settings for Flan-T5 sit there and must be read in full before any Flan-T5 run"},
+    {"path": "arXiv 2305.10568v2", "reason": "gate fail: headline result needs paid GPT-3 outputs and Mechanical Turk ratings that were not released; repo has no LICENSE; T5-large baseline exceeds the CPU time box"},
+    {"path": "arXiv 2505.18322v1", "reason": "gate fail: linked code repository returns HTTP 404; GPT-4 outputs not released"},
+    {"path": "arXiv 2410.04292v1", "reason": "gate fail: no code or annotation release found in the source"},
+    {"path": "ACL Anthology 2023.findings-emnlp.180", "reason": "gate fail: linked code repository returns HTTP 404"},
+    {"path": "ACL Anthology 2023.emnlp-main.89", "reason": "not scored: looked at alongside the chosen paper; repo has data only, no outputs and no license"}
+  ],
+  "open_questions": [
+    "predict.py now writes to files ending _kosinski-test_reordered_choices.txt, while the scorer reads the released _kosinski-test.txt files, so the released outputs come from an earlier version of the prompt code than the one in the repo. Which prompt version produced them is not recorded.",
+    "Figures 2 and 3 come from three-decimal values typed into the notebook; 7 of the 55 bars sit 0.05 to 0.09 points above the value the released outputs give, consistent with rounding up. Whether the paper used another rounding rule is not stated.",
+    "Neither the code nor the Adv-CSFB data carries a license. Public files should hold only aggregate numbers and the package's own code until this is resolved."
+  ]
+}
